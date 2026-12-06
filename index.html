@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stance: Eight-Week Assertive Communication Curriculum</title>
+  <meta name="description" content="An eight-week interactive curriculum moving from foundational self-advocacy (101) to cross-team negotiation (201) and executive alignment (301).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#roadmap">Skip to curriculum</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-wordmark" href="#top">Stance</a>
+        <div class="persona-header-switcher" id="header-persona-switcher" role="group" aria-label="Switch role persona"></div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#roadmap">Roadmap</a>
+        <a href="#stage-101">101 Foundations</a>
+        <a href="#stage-201">201 Applied</a>
+        <a href="#stage-301">301 Mastery</a>
+        <a href="#progress">Progress</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="mobile-persona-switcher" id="mobile-persona-switcher" role="group" aria-label="Switch role persona"></div>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#stage-101">101 Foundations</a>
+      <a href="#stage-201">201 Applied</a>
+      <a href="#stage-301">301 Mastery</a>
+      <a href="#progress">Progress</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive Respect Balance Stage -->
+    <section class="hero-stage" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img id="hero-backdrop-img" src="assets/hero-hrbp.jpg?v=2" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="container hero-content">
+        <div class="persona-hero-bar">
+          <span class="persona-track-label">Role track</span>
+          <div class="persona-switcher-track" id="hero-persona-switcher" role="group" aria-label="Select curriculum persona"></div>
+          <p class="persona-context-line" id="persona-context-line" aria-live="polite"></p>
+        </div>
+        <h1 id="hero-title">Speak with calm authority</h1>
+        <p class="hero-subtitle" id="hero-subtitle">An eight-week curriculum moving from clear daily boundaries to cross-team negotiation and executive alignment.</p>
+        <div class="hero-cta-wrap">
+          <a class="btn-primary" href="#roadmap">Explore the learning path</a>
+        </div>
+      </div>
+
+      <div class="container hero-workbench-wrap">
+        <section class="balance-workbench" aria-labelledby="balance-scale-heading">
+          <div class="workbench-header">
+            <div class="workbench-intro">
+              <h2 id="balance-scale-heading">Calibrate your stance before responding</h2>
+              <p id="balance-scale-subtitle">Drag or use arrow keys across Self-Respect and Respect for Others to see how each posture handles an urgent Friday scope ask.</p>
+            </div>
+
+            <div class="segmented-control" role="tablist" aria-label="Communication stance presets" id="stance-presets">
+              <button type="button" role="tab" aria-selected="true" data-stance="assertive">Assertive</button>
+              <button type="button" role="tab" aria-selected="false" data-stance="passive">Passive</button>
+              <button type="button" role="tab" aria-selected="false" data-stance="aggressive">Aggressive</button>
+              <button type="button" role="tab" aria-selected="false" data-stance="passive-aggressive">Passive-Aggressive</button>
+            </div>
+          </div>
+
+          <div class="balance-grid">
+            <div class="balance-plane-shell">
+              <div
+                class="balance-plane"
+                id="balance-plane"
+                role="application"
+                aria-label="Respect Balance Scale interactive grid. Use arrow keys to adjust Self-Respect and Respect for Others."
+              >
+                <div class="quadrant-label q-top-left" id="q-label-top-left">Order-Taker</div>
+                <div class="quadrant-label q-top-right" id="q-label-top-right">Strategic Partner</div>
+                <div class="quadrant-label q-bottom-left" id="q-label-bottom-left">Indirect Friction</div>
+                <div class="quadrant-label q-bottom-right" id="q-label-bottom-right">Policy Police</div>
+
+                <div class="axis-line axis-x" aria-hidden="true"></div>
+                <div class="axis-line axis-y" aria-hidden="true"></div>
+
+                <button
+                  type="button"
+                  class="balance-handle"
+                  id="balance-handle"
+                  aria-label="Stance position handle"
+                  aria-valuetext="Assertive, Strategic Partner: High Self-Respect, High Respect for Others"
+                ></button>
+              </div>
+              <div class="plane-axes-legend">
+                <span>Horizontal: Self-Respect (Low to High)</span>
+                <span>Vertical: Respect for Others (Low to High)</span>
+              </div>
+            </div>
+
+            <div class="balance-readout" id="balance-readout" aria-live="polite">
+              <div class="readout-meta" id="readout-meta"></div>
+              <h3 id="readout-title"></h3>
+              <p id="readout-summary"></p>
+              <div class="readout-divider"></div>
+              <p class="readout-prompt-label" id="readout-prompt"></p>
+              <blockquote class="readout-reply" id="readout-reply"></blockquote>
+              <p class="readout-signals" id="readout-signals"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Curriculum Roadmap -->
+    <section class="section-band section-roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-title-block">
+            <h2>Three stages from self-advocacy to systemic influence</h2>
+            <p>Each stage builds directly on the prior habits over an eight-week progression, shifting from individual boundary clarity to organizational norms.</p>
+          </div>
+
+          <div class="roadmap-meter" aria-live="polite">
+            <span class="meter-label">Overall practice completion</span>
+            <span class="meter-value tabular-nums" id="roadmap-progress-value">0 / 17 missions</span>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="roadmap-progress-bar">
+              <div class="meter-fill" id="roadmap-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="roadmap-table">
+            <thead>
+              <tr>
+                <th scope="col">Stage and timeline</th>
+                <th scope="col">Core focus</th>
+                <th scope="col">Key frameworks and tools</th>
+                <th scope="col">Target behavioral shift</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1: 101 Foundations -->
+    <section class="section-band section-101" id="stage-101">
+      <div class="container">
+        <div class="stage-intro-split">
+          <div class="stage-intro">
+            <h2 id="stage101-heading">Build calm boundaries without blame</h2>
+            <p class="stage-meta-line tabular-nums">Stage 1: 101 Foundations (Weeks 1-2)</p>
+            <p id="stage101-description">Establish the baseline habit of balancing self-respect with respect for the other person, avoiding both passive compliance (Order-Taker) and rigid enforcement (Policy Police).</p>
+          </div>
+          <figure class="stage-figure">
+            <img
+              src="assets/stage101-foundations.jpg"
+              alt="Two colleagues in a calm one-on-one conversation across a slate table, one speaking with an open-palm gesture while the other listens attentively"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+
+        <div class="stage-deepdive-strip">
+          <div class="deepdive-syllabus">
+            <div class="deepdive-week">
+              <strong>Week 1 (Days 1-7): Self-advocacy and clarity</strong>
+              <span>Respect Balance Scale, 4-part DESC &amp; "I"-Statements, and Warm Boundaries.</span>
+            </div>
+            <div class="deepdive-week">
+              <strong>Week 2 (Days 8-14): Holding ground under pushback</strong>
+              <span>Broken Record, Fogging, Turn-2 composure, and 5-message audit drills.</span>
+            </div>
+          </div>
+          <div class="deepdive-action">
+            <span class="deepdive-progress tabular-nums" id="stage101-deepdive-progress">Stage 1 workbook: 0 / 17 deep-dive checks</span>
+            <a class="btn-primary" href="stage-101.html" data-persona-link>Open Stage 1 full curriculum</a>
+          </div>
+        </div>
+
+        <div class="framework-explorer">
+          <div class="segmented-control" role="tablist" aria-label="Stage 101 frameworks" id="stage101-tabs"></div>
+          <div class="framework-stage" id="stage101-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-block">
+          <div class="practice-header">
+            <div>
+              <h3>Stage 1 practice sequence</h3>
+              <p>Move from auditing old messages to handling live workplace pings under time pressure.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Stage 1 practice tools" id="stage101-lab-tabs">
+              <button type="button" role="tab" aria-selected="true" data-lab="sprint">Spot &amp; Reframe Sprint</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="auditor">DESC Message Auditor</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="missions">7-Day Micro-Mission Log</button>
+            </div>
+          </div>
+
+          <ol class="sequence-strip" id="stage101-sequence"></ol>
+
+          <div class="lab-surface" id="stage101-lab-panel" role="tabpanel">
+            <!-- Sprint Tool -->
+            <div class="lab-pane" id="lab-101-sprint">
+              <div class="sprint-topbar">
+                <div class="sprint-timer-group">
+                  <span class="sprint-timer-label">Sprint countdown</span>
+                  <span class="sprint-timer-readout tabular-nums" id="sprint-timer-display">01:00</span>
+                </div>
+                <div class="sprint-controls">
+                  <button type="button" class="btn-primary" id="sprint-start-btn">Start 60s sprint</button>
+                  <button type="button" class="btn-secondary" id="sprint-next-btn">Next prompt</button>
+                  <button type="button" class="btn-quiet" id="sprint-reset-btn">Reset</button>
+                </div>
+              </div>
+              <div id="sprint-prompt-container"></div>
+            </div>
+
+            <!-- DESC Auditor Tool -->
+            <div class="lab-pane" id="lab-101-auditor" hidden>
+              <div class="auditor-grid">
+                <div class="auditor-inputs">
+                  <div class="field-group">
+                    <label for="desc-d">Describe (observable fact, zero blame)</label>
+                    <textarea id="desc-d" rows="2" placeholder="When product specs arrive after Wednesday's 3 PM freeze..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="desc-e">Express (concrete team or timeline impact)</label>
+                    <textarea id="desc-e" rows="2" placeholder="Engineering loses two days of regression coverage..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="desc-s">Specify (one clear, actionable ask)</label>
+                    <textarea id="desc-s" rows="2" placeholder="Let us lock next week's scope by Tuesday noon..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="desc-c">Consequences (shared mutual benefit)</label>
+                    <textarea id="desc-c" rows="2" placeholder="so Friday releases stay reliable for customers and support."></textarea>
+                  </div>
+                </div>
+
+                <div class="auditor-preview">
+                  <div class="auditor-preview-head">
+                    <span class="preview-title">Assembled DESC draft</span>
+                    <span class="auditor-status tabular-nums" id="desc-audit-status">Ready to check</span>
+                  </div>
+                  <p class="assembled-draft" id="desc-preview-text"></p>
+                  <div class="auditor-warnings" id="desc-audit-warnings"></div>
+                  <div class="auditor-actions">
+                    <button type="button" class="btn-primary" id="desc-copy-btn">Copy DESC message</button>
+                    <button type="button" class="btn-quiet" id="desc-sample-btn">Load example</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7-Day Micro-Mission Log -->
+            <div class="lab-pane" id="lab-101-missions" hidden>
+              <div class="mission-list" id="micro-missions-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: 201 Applied -->
+    <section class="section-band section-201" id="stage-201">
+      <div class="container">
+        <div class="stage-intro-split">
+          <div class="stage-intro">
+            <h2 id="stage201-heading">Navigate cross-team friction with structured options</h2>
+            <p class="stage-meta-line tabular-nums">Stage 2: 201 Applied (Weeks 3-5)</p>
+            <p id="stage201-description">Handle competing priorities, emotional urgency, and peer accountability without triggering defensiveness or hiding behind flat refusals.</p>
+          </div>
+          <figure class="stage-figure">
+            <img
+              src="assets/stage201-negotiation.jpg"
+              alt="Three colleagues at a meeting table in a frosted-glass room, one calmly presenting structured options with open hands while two peers listen attentively"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+
+        <div class="stage-deepdive-strip">
+          <div class="deepdive-syllabus">
+            <div class="deepdive-week">
+              <strong>Weeks 3-4: Diagnosis, options, and inquiry</strong>
+              <span>Tension Navigator, A.A.R., Tactical Labeling, Conditional Boundaries, and SBI-I Feedback.</span>
+            </div>
+            <div class="deepdive-week">
+              <strong>Week 5: Multi-turn hold and executive poise</strong>
+              <span>3-Turn Pushback Architecture, 5-scenario Pre-Draft Workbench, and Executive Tone Scanner.</span>
+            </div>
+          </div>
+          <div class="deepdive-action">
+            <span class="deepdive-progress tabular-nums" id="stage201-deepdive-progress">Stage 2 workbook: 0 / 12 deep-dive checks</span>
+            <a class="btn-primary" href="stage-201.html" data-persona-link>Open Stage 2 full curriculum</a>
+          </div>
+        </div>
+
+        <div class="framework-explorer">
+          <div class="segmented-control" role="tablist" aria-label="Stage 201 frameworks" id="stage201-tabs"></div>
+          <div class="framework-stage" id="stage201-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-block">
+          <div class="practice-header">
+            <div>
+              <h3>Stage 2 practice sequence</h3>
+              <p>Audit your tone for authority leaks, rehearse three-turn pushback, and track seven field missions.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Stage 2 practice tools" id="stage201-lab-tabs">
+              <button type="button" role="tab" aria-selected="true" data-lab="scanner">Executive Tone Scanner</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="roleplay">3-Turn Pushback Roleplay</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="conditional">Conditional Builder &amp; Field Lab</button>
+            </div>
+          </div>
+
+          <ol class="sequence-strip" id="stage201-sequence"></ol>
+
+          <div class="lab-surface" id="stage201-lab-panel" role="tabpanel">
+            <!-- Executive Tone Scanner -->
+            <div class="lab-pane" id="lab-201-scanner">
+              <div class="scanner-controls-bar">
+                <label for="tone-sample-select">Sample message:</label>
+                <select id="tone-sample-select" class="inline-select"></select>
+              </div>
+              <div class="scanner-grid">
+                <div class="scanner-input-col">
+                  <label for="tone-scanner-input">Draft message to scan</label>
+                  <textarea id="tone-scanner-input" rows="7" placeholder="Paste or write a stakeholder reply to detect hedges and blame phrases..."></textarea>
+                  <p class="scanner-hint" id="tone-rewrite-hint"></p>
+                </div>
+                <div class="scanner-output-col">
+                  <div class="scanner-score-row">
+                    <span>Executive poise score</span>
+                    <strong class="tabular-nums" id="tone-score-value">100 / 100</strong>
+                  </div>
+                  <div class="scanner-highlight-box" id="tone-highlight-box" aria-live="polite"></div>
+                  <div class="scanner-findings" id="tone-findings"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3-Turn Roleplay -->
+            <div class="lab-pane" id="lab-201-roleplay" hidden>
+              <div class="roleplay-topbar">
+                <div class="segmented-control" role="tablist" aria-label="Roleplay scenarios" id="roleplay-scenario-tabs"></div>
+                <div class="roleplay-stats">
+                  <span class="tabular-nums" id="roleplay-turn-indicator">Turn 1 of 3</span>
+                  <button type="button" class="btn-quiet" id="roleplay-reset-btn">Restart scenario</button>
+                </div>
+              </div>
+              <div id="roleplay-stage"></div>
+            </div>
+
+            <!-- Conditional Builder + 7-Mission Field Lab -->
+            <div class="lab-pane" id="lab-201-conditional" hidden>
+              <div class="conditional-layout">
+                <div class="conditional-builder">
+                  <h3>Conditional Boundary builder</h3>
+                  <div class="field-group">
+                    <label for="cond-ack">Acknowledge goal (shared alignment)</label>
+                    <input type="text" id="cond-ack" value="I see how important getting the reporting widget live before the QBR is.">
+                  </div>
+                  <div class="field-group">
+                    <label for="cond-opt-a">Option A (Yes, if we adjust scope)</label>
+                    <input type="text" id="cond-opt-a" value="ship the reporting widget Friday and move the onboarding polish to Tuesday">
+                  </div>
+                  <div class="field-group">
+                    <label for="cond-opt-b">Option B (Yes, if we shift timeline)</label>
+                    <input type="text" id="cond-opt-b" value="keep onboarding polish Friday and deliver the reporting widget next Wednesday">
+                  </div>
+                  <div class="conditional-output">
+                    <p id="cond-preview-text"></p>
+                    <button type="button" class="btn-primary" id="cond-copy-btn">Copy conditional boundary</button>
+                  </div>
+                </div>
+
+                <div class="field-lab-col">
+                  <h3>7-Mission Field Lab</h3>
+                  <div class="mission-list" id="field-lab-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: 301 Mastery -->
+    <section class="section-band section-301" id="stage-301">
+      <div class="container">
+        <div class="mastery-hero-split">
+          <div class="mastery-intro">
+            <h2 id="stage301-heading">Shape leadership decisions and team norms</h2>
+            <p class="stage-meta-line tabular-nums">Stage 3: 301 Mastery (Weeks 6-8)</p>
+            <p id="stage301-description">Move beyond single-conversation boundary defense. Frame upward trade-offs in organizational risk, mediate multi-party conflict around business interests, and codify recurring friction into durable guardrails.</p>
+          </div>
+          <figure class="mastery-figure">
+            <img src="assets/alignment-architecture.jpg" alt="Three senior leaders around a limestone and slate boardroom table, a central leader speaking with calm authority to align two stakeholders" width="1376" height="768" loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+        <div class="pillars-grid" id="stage301-pillars"></div>
+
+        <div class="stage-deepdive-strip stage-deepdive-strip-dark">
+          <div class="deepdive-syllabus">
+            <div class="deepdive-week">
+              <strong>Weeks 6-7: Executive alignment and mediation</strong>
+              <span>Executive Trade-Off Framing, Multi-Party Mediation, Decision Briefs, and Managing Up.</span>
+            </div>
+            <div class="deepdive-week">
+              <strong>Week 8: Systemic SLAs and calibration</strong>
+              <span>Rule-of-Three SLAs, Neutral Triad Facilitation, and Monthly Assertiveness Calibration.</span>
+            </div>
+          </div>
+          <div class="deepdive-action">
+            <span class="deepdive-progress tabular-nums" id="stage301-deepdive-progress">Stage 3 workbook: 0 / 12 deep-dive checks</span>
+            <a class="btn-primary btn-on-dark" href="stage-301.html" data-persona-link>Open Stage 3 full curriculum</a>
+          </div>
+        </div>
+
+        <div class="practice-block practice-block-dark">
+          <div class="practice-header">
+            <div>
+              <h3>Stage 3 mastery lab</h3>
+              <p>Translate workload complaints into executive decisions, mediate competing stakeholders, and design team SLAs.</p>
+            </div>
+            <div class="segmented-control segmented-dark" role="tablist" aria-label="Stage 3 mastery tools" id="stage301-lab-tabs">
+              <button type="button" role="tab" aria-selected="true" data-lab="escalation">Escalation Framing</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="mediation">Mediation Canvas</button>
+              <button type="button" role="tab" aria-selected="false" data-lab="guardrails">Guardrails &amp; Calibration</button>
+            </div>
+          </div>
+
+          <ol class="sequence-strip sequence-dark" id="stage301-sequence"></ol>
+
+          <div class="lab-surface lab-surface-dark" id="stage301-lab-panel" role="tabpanel">
+            <!-- Escalation Framing Translator -->
+            <div class="lab-pane" id="lab-301-escalation">
+              <div class="segmented-control segmented-dark" role="tablist" aria-label="Escalation scenarios" id="escalation-case-tabs"></div>
+              <div class="escalation-compare" id="escalation-compare-view"></div>
+            </div>
+
+            <!-- Stakeholder Mediation Canvas -->
+            <div class="lab-pane" id="lab-301-mediation" hidden>
+              <div class="segmented-control segmented-dark" role="tablist" aria-label="Mediation scenarios" id="mediation-case-tabs"></div>
+              <div id="mediation-canvas-view"></div>
+            </div>
+
+            <!-- Systemic Guardrails & Monthly Calibration -->
+            <div class="lab-pane" id="lab-301-guardrails" hidden>
+              <div class="guardrail-grid">
+                <div class="guardrail-composer">
+                  <h3>Convert recurring friction into an SLA</h3>
+                  <div class="field-group">
+                    <label for="guardrail-preset">Start from a common rule template</label>
+                    <select id="guardrail-preset" class="inline-select select-dark"></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="guardrail-trigger">Trigger (pushed back 3+ times)</label>
+                    <input type="text" id="guardrail-trigger">
+                  </div>
+                  <div class="field-group">
+                    <label for="guardrail-rule">Pre-agreed intake rule and trade-off</label>
+                    <textarea id="guardrail-rule" rows="3"></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="guardrail-owner">Decision owners</label>
+                    <input type="text" id="guardrail-owner">
+                  </div>
+                  <button type="button" class="btn-primary btn-on-dark" id="guardrail-copy-btn">Copy operating agreement</button>
+                </div>
+
+                <div class="calibration-col">
+                  <h3>Stage 3 practice and monthly calibration</h3>
+                  <div class="mission-list" id="stage301-checklist"></div>
+                  <div class="field-group calibration-notes-group">
+                    <label for="monthly-calibration-note">Monthly calibration note (where did you over-explain, hedge, or concede prematurely?)</label>
+                    <textarea id="monthly-calibration-note" rows="4" placeholder="Record your toughest conversation this month and one phrasing adjustment for next time..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Summary -->
+    <section class="section-band section-progress" id="progress">
+      <div class="container progress-summary-layout">
+        <div class="progress-summary-copy">
+          <h2>Track your eight-week behavioral shift</h2>
+          <p>All sprint choices, micro-missions, field lab notes, and Stage 3 calibration reflections save locally in your browser.</p>
+          <div class="progress-actions">
+            <button type="button" class="btn-primary" id="export-summary-btn">Copy practice summary</button>
+            <button type="button" class="text-reset-link" id="reset-progress-btn">Reset saved progress</button>
+          </div>
+          <p class="export-feedback" id="export-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="progress-breakdown" id="progress-breakdown">
+          <div class="progress-stat">
+            <span class="stat-label">Stage 1: 101 Micro-Missions</span>
+            <strong class="stat-value tabular-nums" id="stat-101">0 / 7</strong>
+          </div>
+          <div class="progress-stat">
+            <span class="stat-label">Stage 2: 201 Field Lab</span>
+            <strong class="stat-value tabular-nums" id="stat-201">0 / 7</strong>
+          </div>
+          <div class="progress-stat">
+            <span class="stat-label">Stage 3: 301 Mastery Checks</span>
+            <strong class="stat-value tabular-nums" id="stat-301">0 / 3</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Stance</span>
+      <span class="footer-meta" id="footer-meta">Assertive Communication Curriculum: 101 Foundations, 201 Applied, 301 Mastery</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

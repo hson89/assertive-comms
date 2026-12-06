@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 2: 201 Applied | Stance Assertive Communication</title>
+  <meta name="description" content="Stage 2: 201 Applied (Weeks 3-5). Navigate cross-team urgency, calibration friction, and competing priorities with Tension Navigator, A.A.R., Tactical Labeling, Conditional Boundaries, and SBI-I.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#tension-workbench">Skip to Stage 2 curriculum</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-wordmark" href="index.html" data-persona-link>Stance</a>
+        <div class="persona-header-switcher" id="header-persona-switcher" role="group" aria-label="Switch role persona"></div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Stage 2 navigation">
+        <a href="index.html#roadmap" data-persona-link>Curriculum overview</a>
+        <a href="stage-101.html" data-persona-link>Stage 1</a>
+        <a href="#tension-shifts">Tone shifts</a>
+        <a href="#weeks-3-4">Weeks 3-4</a>
+        <a href="#week-5">Week 5</a>
+        <a href="#practice-studio">Practice studio</a>
+        <a href="#readiness">Readiness</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Stage 2 navigation" hidden>
+      <div class="mobile-persona-switcher" id="mobile-persona-switcher" role="group" aria-label="Switch role persona"></div>
+      <a href="index.html#roadmap" data-persona-link>Curriculum overview</a>
+      <a href="stage-101.html" data-persona-link>Stage 1</a>
+      <a href="#tension-shifts">Tone shifts</a>
+      <a href="#weeks-3-4">Weeks 3-4</a>
+      <a href="#week-5">Week 5</a>
+      <a href="#practice-studio">Practice studio</a>
+      <a href="#readiness">Readiness</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero + Tension Navigator Workbench -->
+    <section class="hero-stage" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          id="s201-hero-backdrop-img"
+          src="assets/stage201-negotiation.jpg"
+          alt=""
+          width="1376"
+          height="768"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </div>
+
+      <div class="container hero-content">
+        <div class="persona-hero-bar">
+          <span class="persona-track-label">Role track</span>
+          <div class="persona-switcher-track" id="hero-persona-switcher" role="group" aria-label="Select curriculum persona"></div>
+          <p class="persona-context-line" id="persona-context-line" aria-live="polite"></p>
+        </div>
+        <h1 id="s201-hero-heading">Navigate cross-team friction with structured options</h1>
+        <p class="hero-stage-meta tabular-nums">Stage 2: 201 Applied (Weeks 3-5)</p>
+        <p class="hero-subtitle" id="s201-hero-subtitle">Apply Tension Navigator, A.A.R., Tactical Labeling, Conditional Boundaries, and SBI-I across Weeks 3-5 to turn stakeholder urgency into clear joint decisions.</p>
+        <div class="hero-cta-wrap">
+          <a class="btn-primary" href="#tension-workbench">Diagnose stakeholder tension</a>
+        </div>
+      </div>
+
+      <div class="container hero-workbench-wrap">
+        <section class="balance-workbench" id="tension-workbench" aria-labelledby="tension-heading">
+          <div class="workbench-header">
+            <div class="workbench-intro">
+              <h2 id="tension-heading">Classify the root tension before choosing your move</h2>
+              <p id="tension-intro">Select a cross-team escalation to compare passive concession, a calm 201 move, and a rigid wall.</p>
+            </div>
+
+            <div class="segmented-control" role="tablist" aria-label="Cross-team tension scenarios" id="tension-trigger-tabs"></div>
+          </div>
+
+          <div class="reflex-panel" id="tension-panel" role="tabpanel" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Executive Language & De-escalation Shifts -->
+    <section class="section-band section-postures" id="tension-shifts">
+      <div class="container">
+        <div class="postures-split">
+          <div class="postures-copy">
+            <h2 id="shifts-heading">Eliminate authority leaks and defensive walls before high-stakes conversations</h2>
+            <p id="shifts-p1">In Stage 1 you built baseline boundaries. In Stage 2, friction shifts from simple requests to cross-team urgency, executive panic, and repeated accountability gaps.</p>
+            <p id="shifts-p2">Two verbal habits break Stage 2 influence: hedging phrases ("just", "maybe", "hopefully") that signal your advice is optional, and defensive walls ("you always", "policy is locked") that escalate into exec bypasses.</p>
+          </div>
+
+          <div class="postures-table-col">
+            <div class="table-controls-row">
+              <div class="segmented-control" role="tablist" aria-label="Filter tone shift examples" id="shift-filter-tabs">
+                <button type="button" role="tab" id="shift-tab-all" aria-selected="true" data-pole="all">All shifts</button>
+                <button type="button" role="tab" id="shift-tab-hedge" aria-selected="false" data-pole="hedge">Authority leaks</button>
+                <button type="button" role="tab" id="shift-tab-wall" aria-selected="false" data-pole="wall">Defensive walls</button>
+              </div>
+            </div>
+
+            <div class="table-scroll-wrap" role="tabpanel" id="shift-table-panel" aria-labelledby="shift-tab-all">
+              <table class="roadmap-table phrase-table">
+                <caption>Common executive tone leaks and defensive walls shifted into Stage 2 Strategic Partner phrasing</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Habit to retire</th>
+                    <th scope="col">Default phrasing</th>
+                    <th scope="col">201 Applied shift</th>
+                  </tr>
+                </thead>
+                <tbody id="shift-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weeks 3-4: Applied Frameworks Explorer -->
+    <section class="section-band section-201" id="weeks-3-4">
+      <div class="container">
+        <div class="stage-intro-split">
+          <div class="stage-intro">
+            <h2>De-escalate urgency and hand back ownership in Weeks 3–4</h2>
+            <p class="stage-meta-line tabular-nums">Weeks 3-4 · Tension Navigator, A.A.R., Tactical Labeling, Conditional Boundaries, and SBI-I</p>
+            <p>Move beyond single-sentence refusals. Diagnose what is driving the room first, label unspoken pressure, offer two viable trade-off options, and close behavior gaps with open Inquiry.</p>
+          </div>
+          <figure class="stage-figure">
+            <img
+              src="assets/stage201-negotiation.jpg"
+              alt="Three colleagues at a meeting table in a frosted-glass room, one calmly presenting structured options with open hands while two peers listen attentively"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+
+        <div class="framework-explorer">
+          <div class="segmented-control" role="tablist" aria-label="Weeks 3 and 4 frameworks" id="weeks34-fw-tabs"></div>
+          <div class="framework-stage" id="weeks34-fw-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Week 5: Multi-Turn Pushback & Executive Poise (Dark Band) -->
+    <section class="section-band section-301" id="week-5">
+      <div class="container">
+        <div class="mastery-hero-split">
+          <div class="mastery-intro">
+            <h2>Hold composure across three turns and high-stakes drafts in Week 5</h2>
+            <p class="stage-meta-line tabular-nums">Week 5 · 3-Turn Pushback Architecture, Executive Written Poise, and Pre-Draft Protocol</p>
+            <p>First-turn options often fail when a stakeholder rejects both choices and pushes harder on Turn 2. Week 5 trains shorter Turn-2 responses, decision-first written clarity, and three-minute pre-draft prep before you step into tense rooms.</p>
+          </div>
+          <figure class="mastery-figure">
+            <img
+              src="assets/alignment-architecture.jpg"
+              alt="Three senior leaders around a limestone and slate boardroom table, a central leader speaking with calm authority to align two stakeholders"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+
+        <div class="framework-explorer">
+          <div class="segmented-control segmented-dark" role="tablist" aria-label="Week 5 applied modules" id="week5-fw-tabs"></div>
+          <div class="lab-surface lab-surface-dark" id="week5-fw-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2 Practice Studio -->
+    <section class="section-band section-101" id="practice-studio">
+      <div class="container">
+        <div class="practice-header">
+          <div>
+            <h2>Complete the Stage 2 practice sequence</h2>
+            <p>Pre-draft five high-stakes scenarios with live poise scoring, rehearse three-turn pushback, and log twelve live field reps.</p>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="Stage 2 practice studio tools" id="studio201-lab-tabs">
+            <button type="button" role="tab" id="studio201-tab-predraft" aria-selected="true" data-lab="predraft">5-Scenario Pre-Draft</button>
+            <button type="button" role="tab" id="studio201-tab-roleplay" aria-selected="false" data-lab="roleplay">3-Turn Pushback Simulator</button>
+            <button type="button" role="tab" id="studio201-tab-fieldlab" aria-selected="false" data-lab="fieldlab">3-Week Field Lab</button>
+          </div>
+        </div>
+
+        <ol class="sequence-strip" id="stage201-studio-sequence"></ol>
+
+        <div class="lab-surface">
+          <!-- Tool 1: 5-Scenario Pre-Draft Workbench + Live Tone Scanner -->
+          <div class="lab-pane" id="studio201-pane-predraft" role="tabpanel" aria-labelledby="studio201-tab-predraft">
+            <div class="audit-workbench">
+              <div class="audit-topbar">
+                <div class="segmented-control" role="tablist" aria-label="Pre-draft scenarios 1 through 5" id="predraft-case-tabs"></div>
+                <span class="auditor-status tabular-nums" id="predraft-case-completion">0 / 5 pre-drafted</span>
+              </div>
+
+              <div class="auditor-grid">
+                <div class="audit-source-col">
+                  <p class="readout-prompt-label" id="predraft-context-label"></p>
+                  <p class="audit-trap-line" id="predraft-tension-label"></p>
+                  <p class="audit-trap-line" id="predraft-trap-label"></p>
+                  <div class="scanner-highlight-box" id="predraft-original-box" aria-live="polite"></div>
+                  <p class="scanner-hint" id="predraft-guiding-prompt"></p>
+
+                  <details class="playbook-details" id="predraft-sample-details">
+                    <summary>Inspect Stage 2 reference rewrite</summary>
+                    <div class="details-body">
+                      <p id="predraft-sample-text"></p>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="auditor-inputs">
+                  <div class="field-group">
+                    <label for="predraft-f1" id="predraft-l1">Step 1</label>
+                    <textarea id="predraft-f1" rows="2" placeholder="Acknowledge goal or label the pressure..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="predraft-f2" id="predraft-l2">Step 2</label>
+                    <textarea id="predraft-f2" rows="2" placeholder="State the neutral fact or constraint..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="predraft-f3" id="predraft-l3">Step 3</label>
+                    <textarea id="predraft-f3" rows="2" placeholder="Offer Option A or observable impact..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="predraft-f4" id="predraft-l4">Step 4</label>
+                    <textarea id="predraft-f4" rows="2" placeholder="Offer Option B + ask or open Inquiry..."></textarea>
+                  </div>
+
+                  <div class="audit-live-footer">
+                    <div class="auditor-preview-head">
+                      <span class="preview-title">Executive Tone Scanner</span>
+                      <span class="auditor-status tabular-nums" id="predraft-tone-status">Awaiting draft</span>
+                    </div>
+                    <p class="assembled-draft" id="predraft-preview-text"></p>
+                    <p class="auditor-warnings" id="predraft-warnings-text"></p>
+                    <div class="auditor-actions">
+                      <button type="button" class="btn-primary" id="predraft-complete-btn">Mark pre-draft ready</button>
+                      <button type="button" class="btn-secondary" id="predraft-copy-btn">Copy draft</button>
+                      <button type="button" class="btn-quiet" id="predraft-fill-sample-btn">Load reference into editor</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 2: 3-Turn Pushback Simulator -->
+          <div class="lab-pane" id="studio201-pane-roleplay" role="tabpanel" aria-labelledby="studio201-tab-roleplay" hidden>
+            <div class="roleplay-topbar">
+              <div class="segmented-control" role="tablist" aria-label="Stage 2 roleplay scenarios" id="rp201-scenario-tabs"></div>
+              <div class="roleplay-stats">
+                <span class="tabular-nums" id="rp201-turn-indicator">Turn 1 of 3</span>
+                <span class="sprint-score-readout tabular-nums" id="rp201-mastery-readout">0 / 3 mastered</span>
+                <button type="button" class="btn-quiet" id="rp201-reset-btn">Restart scenario</button>
+              </div>
+            </div>
+            <div id="rp201-stage"></div>
+          </div>
+
+          <!-- Tool 3: 3-Week Field Lab (Weeks 3-4 + Week 5) -->
+          <div class="lab-pane" id="studio201-pane-fieldlab" role="tabpanel" aria-labelledby="studio201-tab-fieldlab" hidden>
+            <div class="missions-topbar">
+              <div class="segmented-control" role="tablist" aria-label="Select Field Lab phase" id="fieldlab-week-tabs">
+                <button type="button" role="tab" id="fieldlab-tab-w34" aria-selected="true" data-week="weeks34">Weeks 3-4: 7-Mission Field Lab</button>
+                <button type="button" role="tab" id="fieldlab-tab-w5" aria-selected="false" data-week="week5">Week 5: 5 Multi-Turn Reps</button>
+              </div>
+              <span class="auditor-status tabular-nums" id="fieldlab-12-status">0 / 12 completed</span>
+            </div>
+
+            <div id="fieldlab-week-panel" role="tabpanel" aria-labelledby="fieldlab-tab-w34">
+              <div class="mission-list" id="fieldlab-201-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2 Readiness & Handoff to Stage 3 -->
+    <section class="section-band section-progress" id="readiness">
+      <div class="container">
+        <div class="readiness-layout">
+          <div>
+            <h2>Verify your Stage 2 readiness before advancing to 301 Mastery</h2>
+            <p id="readiness201-intro">Once you can diagnose a stakeholder tension, strip hedges and blame from high-stakes drafts, and hold composure across three pushback turns, you are ready for Stage 3 executive trade-offs and systemic SLAs.</p>
+
+            <div class="mission-list readiness-list" id="readiness201-checklist"></div>
+
+            <div class="progress-actions">
+              <a class="btn-primary" href="stage-301.html" data-persona-link>Continue to Stage 3: 301 Mastery</a>
+              <button type="button" class="btn-secondary" id="stage201-copy-summary-btn">Copy Stage 2 workbook summary</button>
+            </div>
+            <p class="export-feedback" id="stage201-export-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="progress-breakdown">
+            <div class="progress-stat">
+              <span class="stat-label">5-Scenario Pre-Draft Workbench</span>
+              <strong class="stat-value tabular-nums" id="r201-predrafts">0 / 5</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">3-Turn Pushback Mastery</span>
+              <strong class="stat-value tabular-nums" id="r201-roleplays">0 / 3</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Weeks 3-4 Field Lab Missions</span>
+              <strong class="stat-value tabular-nums" id="r201-w34">0 / 7</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Week 5 Multi-Turn Reps</span>
+              <strong class="stat-value tabular-nums" id="r201-w5">0 / 5</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Stage 2 Readiness Habits</span>
+              <strong class="stat-value tabular-nums" id="r201-ready">0 / 4</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-cluster">
+        <a class="footer-brand" href="index.html" data-persona-link>Stance</a>
+        <a class="roadmap-deep-link" href="stage-101.html" data-persona-link>Stage 1: 101 Foundations</a>
+        <a class="roadmap-deep-link" href="stage-301.html" data-persona-link>Stage 3: 301 Mastery</a>
+      </div>
+      <span class="footer-meta" id="s201-footer-meta">Stage 2: 201 Applied (Weeks 3-5) · Connected to full eight-week curriculum</span>
+    </div>
+  </footer>
+
+  <script type="module" src="stage201.js"></script>
+</body>
+</html>

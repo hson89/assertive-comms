@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 1: 101 Foundations | Stance Assertive Communication</title>
+  <meta name="description" content="Stage 1: 101 Foundations (Weeks 1-2). Establish the baseline habit of balancing self-respect with respect for the other person, avoiding Order-Taker compliance and Policy Police enforcement.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reflex-workbench">Skip to Stage 1 curriculum</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-wordmark" href="index.html" data-persona-link>Stance</a>
+        <div class="persona-header-switcher" id="header-persona-switcher" role="group" aria-label="Switch role persona"></div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Stage 1 navigation">
+        <a href="index.html#roadmap" data-persona-link>Curriculum overview</a>
+        <a href="#postures">Posture shifts</a>
+        <a href="#week-1">Week 1</a>
+        <a href="#week-2">Week 2</a>
+        <a href="#practice-studio">Practice studio</a>
+        <a href="#readiness">Readiness</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Stage 1 navigation" hidden>
+      <div class="mobile-persona-switcher" id="mobile-persona-switcher" role="group" aria-label="Switch role persona"></div>
+      <a href="index.html#roadmap" data-persona-link>Curriculum overview</a>
+      <a href="#postures">Posture shifts</a>
+      <a href="#week-1">Week 1</a>
+      <a href="#week-2">Week 2</a>
+      <a href="#practice-studio">Practice studio</a>
+      <a href="#readiness">Readiness</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero + Pressure Trigger Reflex Workbench -->
+    <section class="hero-stage" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          id="s101-hero-backdrop-img"
+          src="assets/stage101-hero-hrbp.jpg?v=2"
+          alt=""
+          width="1376"
+          height="768"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </div>
+
+      <div class="container hero-content">
+        <div class="persona-hero-bar">
+          <span class="persona-track-label">Role track</span>
+          <div class="persona-switcher-track" id="hero-persona-switcher" role="group" aria-label="Select curriculum persona"></div>
+          <p class="persona-context-line" id="persona-context-line" aria-live="polite"></p>
+        </div>
+        <h1 id="s101-hero-heading">Build calm boundaries without blame</h1>
+        <p class="hero-stage-meta tabular-nums">Stage 1: 101 Foundations (Weeks 1-2)</p>
+        <p class="hero-subtitle" id="s101-hero-subtitle">Establish the baseline habit of balancing self-respect with respect for the other person, avoiding both passive compliance (Order-Taker) and rigid enforcement (Policy Police).</p>
+        <div class="hero-cta-wrap">
+          <a class="btn-primary" href="#reflex-workbench">Diagnose your default reflex</a>
+        </div>
+      </div>
+
+      <div class="container hero-workbench-wrap">
+        <section class="balance-workbench" id="reflex-workbench" aria-labelledby="reflex-heading">
+          <div class="workbench-header">
+            <div class="workbench-intro">
+              <h2 id="reflex-heading">Catch your first impulse before you hit send</h2>
+              <p id="reflex-intro">Select a high-friction workplace trigger to compare Order-Taker compliance, Policy Police pushback, and a Strategic Partner response.</p>
+            </div>
+
+            <div class="segmented-control" role="tablist" aria-label="Workplace pressure triggers" id="reflex-trigger-tabs"></div>
+          </div>
+
+          <div class="reflex-panel" id="reflex-panel" role="tabpanel" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Posture Mechanics & Phrase Translation Table -->
+    <section class="section-band section-postures" id="postures">
+      <div class="container">
+        <div class="postures-split">
+          <div class="postures-copy">
+            <h2 id="postures-heading">Replace apology habits and rule lectures with observable facts</h2>
+            <p id="postures-p1">Most workplace boundary failures swing between two extremes. When you absorb unvetted work to keep the peace (Order-Taker), quiet resentment builds until you eventually snap back with rigid rules and "you always" accusations (Policy Police).</p>
+            <p id="postures-p2">Stage 1 breaks that pendulum in two weeks. Week 1 trains clean phrasing anchored in timestamps, concrete impact, and direct asks. Week 2 trains holding that line calmly when a colleague bargains, tests past exceptions, or raises heat on the second turn.</p>
+          </div>
+
+          <div class="postures-table-col">
+            <div class="table-controls-row">
+              <div class="segmented-control" role="tablist" aria-label="Filter phrase translations" id="phrase-filter-tabs">
+                <button type="button" role="tab" id="phrase-tab-all" aria-selected="true" data-pole="all">All shifts</button>
+                <button type="button" role="tab" id="phrase-tab-passive" aria-selected="false" data-pole="passive">Order-Taker fixes</button>
+                <button type="button" role="tab" id="phrase-tab-aggressive" aria-selected="false" data-pole="aggressive">Policy Police fixes</button>
+              </div>
+            </div>
+
+            <div class="table-scroll-wrap" role="tabpanel" id="phrase-table-panel" aria-labelledby="phrase-tab-all">
+              <table class="roadmap-table phrase-table">
+                <caption>Common workplace reflex phrases translated into calm Strategic Partner phrasing</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Habit to retire</th>
+                    <th scope="col">Reflex phrasing</th>
+                    <th scope="col">Strategic Partner shift</th>
+                  </tr>
+                </thead>
+                <tbody id="phrase-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Week 1: Core Clarity (Days 1-7) -->
+    <section class="section-band section-201" id="week-1">
+      <div class="container">
+        <div class="stage-intro-split">
+          <div class="stage-intro">
+            <h2>Ground every request in neutral facts during Week 1</h2>
+            <p class="stage-meta-line tabular-nums">Week 1 (Days 1-7) · Respect Balance Scale, DESC, and Warm Boundaries</p>
+            <p>Build the opening muscle: pause before replying, inspect every clause for hidden apologies or blame, and separate declining a task from rejecting the person.</p>
+          </div>
+          <figure class="stage-figure">
+            <img
+              src="assets/stage101-week1-clarity.jpg"
+              alt="Two colleagues conversing calmly near frosted glass louvers and pale limestone steps, one explaining a point with open posture while the other listens"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+
+        <div class="framework-explorer">
+          <div class="segmented-control" role="tablist" aria-label="Week 1 frameworks" id="week1-fw-tabs"></div>
+          <div class="framework-stage" id="week1-fw-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Week 2: Holding Ground Under Pushback (Days 8-14) -->
+    <section class="section-band section-301" id="week-2">
+      <div class="container">
+        <div class="mastery-hero-split">
+          <div class="mastery-intro">
+            <h2>Hold non-negotiable standards calmly during Week 2</h2>
+            <p class="stage-meta-line tabular-nums">Week 2 (Days 8-14) · Broken Record, Fogging, and Turn-2 Composure</p>
+            <p>First-turn boundaries are easy to write when nobody objects. Real habit change happens on Turn 2, when a counterpart cites past exceptions, challenges your timeline, or invites a defensive debate. Week 2 keeps your voice steady and your reply under two sentences.</p>
+          </div>
+          <figure class="mastery-figure">
+            <img
+              src="assets/stage101-fulcrum.jpg"
+              alt="Brushed stainless steel fulcrum supporting a balanced cool slate slab in calm gallery light"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+        </div>
+
+        <div class="framework-explorer">
+          <div class="segmented-control segmented-dark" role="tablist" aria-label="Week 2 pushback techniques" id="week2-fw-tabs"></div>
+          <div class="lab-surface lab-surface-dark" id="week2-fw-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1 Practice Studio -->
+    <section class="section-band section-101" id="practice-studio">
+      <div class="container">
+        <div class="practice-header">
+          <div>
+            <h2>Complete the Stage 1 practice sequence</h2>
+            <p>Move systematically from auditing flawed drafts to timed workplace drills and fourteen daily repetitions.</p>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="Stage 1 practice studio tools" id="studio-lab-tabs">
+            <button type="button" role="tab" id="studio-tab-audit" aria-selected="true" data-lab="audit">5-Message Audit</button>
+            <button type="button" role="tab" id="studio-tab-sprint" aria-selected="false" data-lab="sprint">60s Sprint Drill</button>
+            <button type="button" role="tab" id="studio-tab-missions" aria-selected="false" data-lab="missions">14-Day Foundations Log</button>
+          </div>
+        </div>
+
+        <ol class="sequence-strip" id="stage101-studio-sequence"></ol>
+
+        <div class="lab-surface">
+          <!-- Tool 1: 5-Message Audit Workbench -->
+          <div class="lab-pane" id="studio-pane-audit" role="tabpanel" aria-labelledby="studio-tab-audit">
+            <div class="audit-workbench">
+              <div class="audit-topbar">
+                <div class="segmented-control" role="tablist" aria-label="Audit messages 1 through 5" id="audit-case-tabs"></div>
+                <span class="auditor-status tabular-nums" id="audit-case-completion">0 / 5 audited</span>
+              </div>
+
+              <div class="auditor-grid">
+                <div class="audit-source-col">
+                  <p class="readout-prompt-label" id="audit-context-label"></p>
+                  <p class="audit-trap-line" id="audit-trap-label"></p>
+                  <div class="scanner-highlight-box" id="audit-original-box" aria-live="polite"></div>
+                  <p class="scanner-hint" id="audit-guiding-prompt"></p>
+
+                  <details class="playbook-details" id="audit-sample-details">
+                    <summary>Inspect clean DESC rewrite reference</summary>
+                    <div class="details-body">
+                      <p id="audit-sample-text"></p>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="auditor-inputs">
+                  <div class="field-group">
+                    <label for="audit-d">Describe (observable timestamp or fact, zero blame)</label>
+                    <textarea id="audit-d" rows="2" placeholder="State what happened without character labels..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="audit-e">Express (concrete work or team impact)</label>
+                    <textarea id="audit-e" rows="2" placeholder="Name the impact on schedule, quality, or focus..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="audit-s">Specify (one clear ask with owner or time)</label>
+                    <textarea id="audit-s" rows="2" placeholder="State the concrete action or next window..."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="audit-c">Consequences (shared mutual benefit)</label>
+                    <textarea id="audit-c" rows="2" placeholder="Connect the boundary to a win for both sides..."></textarea>
+                  </div>
+
+                  <div class="audit-live-footer">
+                    <div class="auditor-preview-head">
+                      <span class="preview-title">Live DESC check</span>
+                      <span class="auditor-status tabular-nums" id="audit-tone-status">Awaiting draft</span>
+                    </div>
+                    <p class="assembled-draft" id="audit-preview-text"></p>
+                    <p class="auditor-warnings" id="audit-warnings-text"></p>
+                    <div class="auditor-actions">
+                      <button type="button" class="btn-primary" id="audit-complete-btn">Mark message audited</button>
+                      <button type="button" class="btn-secondary" id="audit-copy-btn">Copy rewrite</button>
+                      <button type="button" class="btn-quiet" id="audit-fill-sample-btn">Load reference into editor</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 2: 60s Spot & Reframe Sprint (8 Prompts) -->
+          <div class="lab-pane" id="studio-pane-sprint" role="tabpanel" aria-labelledby="studio-tab-sprint" hidden>
+            <div class="sprint-topbar">
+              <div class="sprint-timer-group">
+                <span class="sprint-timer-label">Sprint countdown</span>
+                <span class="sprint-timer-readout tabular-nums" id="sprint101-timer-display">01:00</span>
+                <span class="sprint-score-readout tabular-nums" id="sprint101-score-readout">0 / 8 mastered</span>
+              </div>
+              <div class="sprint-controls">
+                <button type="button" class="btn-primary" id="sprint101-start-btn">Start 60s sprint</button>
+                <button type="button" class="btn-secondary" id="sprint101-next-btn">Next prompt</button>
+                <button type="button" class="btn-quiet" id="sprint101-reset-btn">Reset timer</button>
+              </div>
+            </div>
+            <div id="sprint101-prompt-container"></div>
+          </div>
+
+          <!-- Tool 3: 14-Day Foundations Log -->
+          <div class="lab-pane" id="studio-pane-missions" role="tabpanel" aria-labelledby="studio-tab-missions" hidden>
+            <div class="missions-topbar">
+              <div class="segmented-control" role="tablist" aria-label="Select week of missions" id="missions-week-tabs">
+                <button type="button" role="tab" id="missions-tab-w1" aria-selected="true" data-week="week1">Week 1: Clarity (Days 1-7)</button>
+                <button type="button" role="tab" id="missions-tab-w2" aria-selected="false" data-week="week2">Week 2: Pushback Hold (Days 8-14)</button>
+              </div>
+              <span class="auditor-status tabular-nums" id="missions-14day-status">0 / 14 completed</span>
+            </div>
+
+            <div id="missions-week-panel" role="tabpanel" aria-labelledby="missions-tab-w1">
+              <div class="mission-list" id="missions-14day-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1 Readiness & Handoff to Stage 2 -->
+    <section class="section-band section-progress" id="readiness">
+      <div class="container">
+        <div class="readiness-layout">
+          <div>
+            <h2>Verify your Stage 1 baseline before advancing to 201 Applied</h2>
+            <p id="readiness-intro">Once these four habits feel repeatable in routine Slack threads and standups, you are ready for Stage 2 cross-team trade-offs, SBI-I feedback, and multi-turn stakeholder pushback.</p>
+
+            <div class="mission-list readiness-list" id="readiness-checklist"></div>
+
+            <div class="progress-actions">
+              <a class="btn-primary" href="stage-201.html" data-persona-link>Continue to Stage 2: 201 Applied</a>
+              <button type="button" class="btn-secondary" id="stage101-copy-summary-btn">Copy Stage 1 workbook summary</button>
+            </div>
+            <p class="export-feedback" id="stage101-export-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="progress-breakdown">
+            <div class="progress-stat">
+              <span class="stat-label">5-Message Audit Workbench</span>
+              <strong class="stat-value tabular-nums" id="rstat-audits">0 / 5</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Spot &amp; Reframe Sprint Mastery</span>
+              <strong class="stat-value tabular-nums" id="rstat-sprints">0 / 8</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Week 1 Core Micro-Missions</span>
+              <strong class="stat-value tabular-nums" id="rstat-w1">0 / 7</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Week 2 Pushback Micro-Missions</span>
+              <strong class="stat-value tabular-nums" id="rstat-w2">0 / 7</strong>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Baseline Habit Readiness</span>
+              <strong class="stat-value tabular-nums" id="rstat-ready">0 / 4</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-cluster">
+        <a class="footer-brand" href="index.html" data-persona-link>Stance</a>
+        <a class="roadmap-deep-link" href="stage-201.html" data-persona-link>Stage 2: 201 Applied</a>
+        <a class="roadmap-deep-link" href="stage-301.html" data-persona-link>Stage 3: 301 Mastery</a>
+      </div>
+      <span class="footer-meta" id="s101-footer-meta">Stage 1: 101 Foundations (Weeks 1-2) · Connected to full eight-week curriculum</span>
+    </div>
+  </footer>
+
+  <script type="module" src="stage101.js"></script>
+</body>
+</html>
