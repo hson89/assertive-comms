@@ -1241,8 +1241,11 @@ function renderForPersona(persona) {
   document.getElementById('q-label-bottom-right').textContent = persona.quadrantLabels.bottomRight;
 
   // Stage Intros & Footer
-  document.getElementById('stage101-heading').textContent = persona.stageIntros.stage101.heading;
-  document.getElementById('stage101-description').textContent = persona.stageIntros.stage101.description;
+  renderKineticStage101(persona);
+  const stage101HeadingEl = document.getElementById('stage101-heading');
+  const stage101DescEl = document.getElementById('stage101-description');
+  if (stage101HeadingEl) stage101HeadingEl.textContent = persona.stageIntros.stage101.heading;
+  if (stage101DescEl) stage101DescEl.textContent = persona.stageIntros.stage101.description;
   document.getElementById('stage201-heading').textContent = persona.stageIntros.stage201.heading;
   document.getElementById('stage201-description').textContent = persona.stageIntros.stage201.description;
   document.getElementById('stage301-heading').textContent = persona.stageIntros.stage301.heading;
@@ -1275,6 +1278,7 @@ function init() {
   renderSiteFooter();
   bindBalanceScaleOnce();
   bindRoadmapBlueprintOnce();
+  bindKineticCarouselOnce();
   bindStage101StaticOnce();
   bindStage201StaticOnce();
   bindStage301StaticOnce();
@@ -1297,6 +1301,381 @@ function init() {
       reloadStoreFromStorage();
       renderPersonaChecklistsAndNotes(activePersona);
       updateAllProgressUI();
+    }
+  });
+}
+
+/* =====================================================================
+   CONCEPT A: KINETIC PANES ARCHITECTURAL CAROUSEL (STAGE 101)
+   ===================================================================== */
+const kineticState = {
+  index: 0,
+  autoplay: true,
+  hovered: false,
+  timer: null,
+  MS: 7000,
+};
+
+function getKineticSlides(persona) {
+  const isEm = persona.id === 'em-tech';
+  return [
+    {
+      num: '01',
+      eyebrow: 'Stage 101 · Foundations',
+      shortTitle: 'Calm Boundaries',
+      headline: persona.stageIntros.stage101.heading,
+      subcopy: persona.stageIntros.stage101.description,
+      cta: 'Start Stage 101',
+      href: 'stage-101.html',
+      personaLink: true,
+      whisper: isEm
+        ? '"Protect focus without sounding defensive."'
+        : '"Firm on standards, warm with people."',
+      image: isEm ? 'assets/stage101-hero-em.png' : 'assets/stage101-hero-hrbp.jpg',
+      fallback: 'assets/stage101-foundations.jpg',
+      objectPosition: isEm ? '76% 40%' : '86% 45%',
+    },
+    {
+      num: '02',
+      eyebrow: 'Core Presence · Delivery',
+      shortTitle: 'Calm Authority',
+      headline: persona.hero.title,
+      subcopy: isEm
+        ? 'Communicate architectural risk, hiring bars, and delivery reality cleanly—without over-explaining or triggering escalations.'
+        : 'Strip away apologetic hedges and defensive edge so every request, boundary, and upward pushback lands with quiet executive clarity.',
+      cta: 'Practice Delivery',
+      href: '#stage101-lab-panel',
+      personaLink: false,
+      whisper: isEm
+        ? '"Signal steadiness when the room heats up."'
+        : '"Clarity is kindness under pressure."',
+      image: isEm ? 'assets/index-hero-em.jpg' : 'assets/index-hero-hrbp.jpg',
+      fallback: 'assets/hero-poise.jpg',
+      objectPosition: isEm ? '82% 28%' : '86% 28%',
+    },
+    {
+      num: '03',
+      eyebrow: 'Stage 201 · Applied',
+      shortTitle: isEm ? 'Structured Options' : 'Structured Trade-Offs',
+      headline: persona.stageIntros.stage201.heading,
+      subcopy: isEm
+        ? 'Convert competing roadmap demands and scope creep into transparent Option A / Option B engineering trade-offs.'
+        : 'Turn last-minute leadership demands from dead-end refusals into crisp Option A / Option B choices that protect team capacity.',
+      cta: 'Explore Stage 201',
+      href: '#stage-201',
+      personaLink: false,
+      whisper: isEm
+        ? '"Give stakeholders clear choices, not friction."'
+        : '"Replace flat refusals with agency."',
+      image: isEm ? 'assets/stage201-hero-em.jpg' : 'assets/stage201-hero-hrbp.jpg',
+      fallback: 'assets/stage201-negotiation.jpg',
+      objectPosition: isEm ? '68% 28%' : '64% 28%',
+    },
+    {
+      num: '04',
+      eyebrow: 'Stage 301 · Mastery',
+      shortTitle: isEm ? 'Engineering Norms' : 'Durable Norms',
+      headline: persona.stageIntros.stage301.heading,
+      subcopy: isEm
+        ? 'Step ahead of recurring fire drills by framing architectural opportunity cost at the leadership table and setting durable norms.'
+        : 'Move upstream of recurring exceptions by framing organizational risk and designing operating agreements leaders trust.',
+      cta: 'Enter Stage 301',
+      href: '#stage-301',
+      personaLink: false,
+      whisper: isEm
+        ? '"Turn recurring friction into operating charters."'
+        : '"Design the guardrail, not just the defense."',
+      image: isEm ? 'assets/stage301-hero-em.jpg' : 'assets/stage301-hero-hrbp.jpg',
+      fallback: 'assets/alignment-architecture.jpg',
+      objectPosition: isEm ? '15% 15%' : '0% 15%',
+      align: 'bottom',
+    },
+  ];
+}
+
+function syncKineticTimers() {
+  clearTimeout(kineticState.timer);
+
+  const stage = document.getElementById('kinetic-stage-101');
+  if (!stage) return;
+
+  const bars = stage.querySelectorAll('.kinetic-bar');
+  bars.forEach((b) => {
+    b.classList.remove('bar-h-active', 'bar-paused');
+    b.style.transform = 'scaleX(0)';
+  });
+
+  const activeBar = bars[kineticState.index];
+  if (kineticState.autoplay) {
+    if (activeBar) {
+      activeBar.style.transform = '';
+      void activeBar.offsetWidth;
+      activeBar.classList.add('bar-h-active');
+      if (kineticState.hovered) activeBar.classList.add('bar-paused');
+    }
+    if (!kineticState.hovered) {
+      kineticState.timer = setTimeout(() => {
+        goToKineticSlide(kineticState.index + 1);
+      }, kineticState.MS);
+    }
+  } else if (activeBar) {
+    activeBar.style.transform = 'scaleX(1)';
+  }
+}
+
+function goToKineticSlide(idx) {
+  const slides = getKineticSlides(activePersona);
+  const next = (idx + slides.length) % slides.length;
+  if (next === kineticState.index) return;
+  kineticState.index = next;
+  renderKineticStage101(activePersona);
+}
+
+function renderKineticStage101(persona) {
+  const stage = document.getElementById('kinetic-stage-101');
+  const counter = document.getElementById('kinetic-counter');
+  if (!stage) return;
+
+  const list = getKineticSlides(persona);
+  if (counter) {
+    counter.textContent = `0${kineticState.index + 1} — 0${list.length}`;
+  }
+
+  if (stage.children.length !== list.length) {
+    stage.innerHTML = '';
+    list.forEach((s, idx) => {
+      const article = document.createElement('article');
+      article.className = 'kinetic-pane';
+      article.dataset.pane = String(idx);
+      article.dataset.active = String(idx === kineticState.index);
+      article.tabIndex = 0;
+      article.setAttribute('role', 'group');
+      article.setAttribute('aria-roledescription', 'slide');
+      article.setAttribute('aria-label', `${s.num} of 0${list.length}: ${s.shortTitle}`);
+
+      const img = document.createElement('img');
+      img.className = 'kinetic-pane-img';
+      img.id = `kinetic-img-${idx}`;
+      img.src = s.image;
+      img.alt = s.headline;
+      img.loading = idx === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = s.fallback;
+      });
+
+      const scrim = document.createElement('div');
+      scrim.className = 'kinetic-scrim';
+
+      // Collapsed Spine View
+      const collapsed = document.createElement('div');
+      collapsed.className = 'kinetic-pane-collapsed';
+      const spineNum = document.createElement('span');
+      spineNum.className = 'kinetic-spine-num';
+      spineNum.textContent = s.num;
+      const spineTitle = document.createElement('span');
+      spineTitle.className = 'kinetic-spine-title';
+      spineTitle.textContent = s.shortTitle;
+      const spineDot = document.createElement('span');
+      spineDot.className = 'kinetic-spine-dot';
+      collapsed.append(spineNum, spineTitle, spineDot);
+
+      // Expanded Hero View
+      const expanded = document.createElement('div');
+      expanded.className = 'kinetic-pane-expanded';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'kinetic-expanded-top';
+      const eyebrow = document.createElement('span');
+      eyebrow.className = 'kinetic-eyebrow';
+      eyebrow.textContent = s.eyebrow;
+      const slideIdx = document.createElement('span');
+      slideIdx.className = 'kinetic-slide-index';
+      slideIdx.textContent = `${s.num} / 0${list.length}`;
+      topRow.append(eyebrow, slideIdx);
+
+      const body = document.createElement('div');
+      body.className = 'kinetic-expanded-body';
+      const hlMask = document.createElement('div');
+      hlMask.className = 'kinetic-headline-mask';
+      const hl = document.createElement('h2');
+      hl.className = 'kinetic-headline';
+      if (idx === 0) hl.id = 'stage101-heading';
+      hl.textContent = s.headline;
+      hlMask.appendChild(hl);
+
+      const sub = document.createElement('p');
+      sub.className = 'kinetic-subcopy';
+      if (idx === 0) sub.id = 'stage101-description';
+      sub.textContent = s.subcopy;
+
+      const actions = document.createElement('div');
+      actions.className = 'kinetic-actions';
+      const cta = document.createElement('a');
+      cta.className = 'kinetic-cta';
+      cta.href = s.href;
+      if (s.personaLink) cta.setAttribute('data-persona-link', '');
+      const ctaLabel = document.createElement('span');
+      ctaLabel.className = 'kinetic-cta-label';
+      ctaLabel.textContent = s.cta;
+      cta.appendChild(ctaLabel);
+      cta.insertAdjacentHTML(
+        'beforeend',
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+      );
+      cta.addEventListener('click', (e) => e.stopPropagation());
+
+      const whisper = document.createElement('span');
+      whisper.className = 'kinetic-whisper';
+      whisper.textContent = s.whisper;
+      actions.append(cta, whisper);
+
+      body.append(hlMask, sub, actions);
+
+      const barTrack = document.createElement('div');
+      barTrack.className = 'kinetic-bar-track';
+      const bar = document.createElement('div');
+      bar.className = 'kinetic-bar';
+      barTrack.appendChild(bar);
+
+      expanded.append(topRow, body, barTrack);
+      article.append(img, scrim, collapsed, expanded);
+
+      article.addEventListener('click', () => goToKineticSlide(idx));
+      article.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          goToKineticSlide(idx);
+        }
+      });
+
+      stage.appendChild(article);
+    });
+  }
+
+  Array.from(stage.children).forEach((pane, idx) => {
+    const active = idx === kineticState.index;
+    const s = list[idx];
+    pane.dataset.active = String(active);
+    pane.dataset.align = s.align || 'center';
+    pane.style.flex = active ? '5.4 1 0%' : '0.82 1 0%';
+
+    const img = pane.querySelector('.kinetic-pane-img');
+    if (img) {
+      img.dataset.fallbackApplied = '';
+      if (!img.src.endsWith(s.image)) {
+        img.src = s.image;
+      }
+      img.style.objectPosition = s.objectPosition || 'center';
+      img.alt = s.headline;
+    }
+
+    pane.querySelector('.kinetic-spine-title').textContent = s.shortTitle;
+    pane.querySelector('.kinetic-eyebrow').textContent = s.eyebrow;
+    pane.querySelector('.kinetic-headline').textContent = s.headline;
+    pane.querySelector('.kinetic-subcopy').textContent = s.subcopy;
+    pane.querySelector('.kinetic-cta-label').textContent = s.cta;
+    pane.querySelector('.kinetic-whisper').textContent = s.whisper;
+
+    const cta = pane.querySelector('.kinetic-cta');
+    if (cta) {
+      cta.href = s.href;
+      if (s.personaLink) {
+        cta.setAttribute('data-persona-link', '');
+      } else {
+        cta.removeAttribute('data-persona-link');
+      }
+    }
+
+    const scrim = pane.querySelector('.kinetic-scrim');
+    if (active) {
+      scrim.style.background = s.align === 'bottom'
+        ? 'linear-gradient(15deg, rgba(12,16,19,0.88) 0%, rgba(12,16,19,0.58) 48%, rgba(12,16,19,0.12) 100%)'
+        : 'linear-gradient(100deg, rgba(12,16,19,0.78) 0%, rgba(12,16,19,0.44) 55%, rgba(12,16,19,0.16) 100%)';
+    } else {
+      scrim.style.background = 'linear-gradient(180deg, rgba(12,16,19,0.45) 0%, rgba(12,16,19,0.58) 100%)';
+    }
+
+    const col = pane.querySelector('.kinetic-pane-collapsed');
+    const exp = pane.querySelector('.kinetic-pane-expanded');
+    col.style.opacity = active ? '0' : '1';
+    col.style.pointerEvents = active ? 'none' : 'auto';
+    exp.style.opacity = active ? '1' : '0';
+    exp.style.pointerEvents = active ? 'auto' : 'none';
+
+    if (active) {
+      const hl = pane.querySelector('.kinetic-headline');
+      hl.classList.remove('mask-rise');
+      void hl.offsetWidth;
+      hl.classList.add('mask-rise');
+    }
+  });
+
+  syncKineticTimers();
+}
+
+function bindKineticCarouselOnce() {
+  const carousel = document.getElementById('kinetic-carousel-101');
+  const stage = document.getElementById('kinetic-stage-101');
+  const prevBtn = document.getElementById('kinetic-prev-btn');
+  const nextBtn = document.getElementById('kinetic-next-btn');
+  const playToggle = document.getElementById('kinetic-play-toggle');
+  const icPause = document.getElementById('kinetic-ic-pause');
+  const icPlay = document.getElementById('kinetic-ic-play');
+
+  if (!carousel || !stage) return;
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goToKineticSlide(kineticState.index - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToKineticSlide(kineticState.index + 1));
+
+  if (playToggle) {
+    playToggle.addEventListener('click', () => {
+      kineticState.autoplay = !kineticState.autoplay;
+      playToggle.setAttribute('aria-pressed', String(!kineticState.autoplay));
+      playToggle.setAttribute('aria-label', kineticState.autoplay ? 'Pause auto-advance' : 'Resume auto-advance');
+      if (icPause) icPause.hidden = !kineticState.autoplay;
+      if (icPlay) icPlay.hidden = kineticState.autoplay;
+      syncKineticTimers();
+    });
+  }
+
+  let startX = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, a')) return;
+    startX = e.clientX;
+  });
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) goToKineticSlide(kineticState.index + 1);
+      else goToKineticSlide(kineticState.index - 1);
+    }
+    startX = null;
+  });
+  stage.addEventListener('pointercancel', () => {
+    startX = null;
+  });
+
+  stage.addEventListener('mouseenter', () => {
+    kineticState.hovered = true;
+    clearTimeout(kineticState.timer);
+    stage.querySelectorAll('.bar-h-active').forEach((b) => b.classList.add('bar-paused'));
+  });
+  stage.addEventListener('mouseleave', () => {
+    kineticState.hovered = false;
+    syncKineticTimers();
+  });
+
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToKineticSlide(kineticState.index + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToKineticSlide(kineticState.index - 1);
     }
   });
 }

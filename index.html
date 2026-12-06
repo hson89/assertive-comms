@@ -7,7 +7,7 @@
   <meta name="description" content="An eight-week interactive curriculum moving from foundational self-advocacy (101) to cross-team negotiation (201) and executive alignment (301).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -284,22 +284,35 @@
     <!-- Stage 1: 101 Foundations -->
     <section class="section-band section-101" id="stage-101">
       <div class="container">
-        <div class="stage-intro-split">
-          <div class="stage-intro">
-            <h2 id="stage101-heading">Build calm boundaries without blame</h2>
-            <p class="stage-meta-line tabular-nums">Stage 1: 101 Foundations (Weeks 1-2)</p>
-            <p id="stage101-description">Establish the baseline habit of balancing self-respect with respect for the other person, avoiding both passive compliance (Order-Taker) and rigid enforcement (Policy Police).</p>
+        <!-- Concept A: Kinetic Panes Architectural Carousel -->
+        <div class="kinetic-carousel" id="kinetic-carousel-101" role="region" aria-roledescription="carousel" aria-label="Assertive Communication Curriculum Showcase">
+          <div class="kinetic-caption-bar">
+            <div class="kinetic-caption-title">
+              <span class="kinetic-caption-index">Stage 1 · 101 Foundations</span>
+              <span class="kinetic-caption-sub">Weeks 1–2 · Self-Advocacy &amp; Calm Boundaries</span>
+            </div>
+            <p class="kinetic-caption-note">Click any architectural slice, swipe, or use arrow keys</p>
           </div>
-          <figure class="stage-figure">
-            <img
-              src="assets/stage101-foundations.jpg"
-              alt="Two colleagues in a calm one-on-one conversation across a slate table, one speaking with an open-palm gesture while the other listens attentively"
-              width="1376"
-              height="768"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
+
+          <div id="kinetic-stage-101" class="kinetic-stage grab-area">
+            <!-- Rendered dynamically by renderKineticStage101() -->
+          </div>
+
+          <div class="kinetic-footer-bar">
+            <span id="kinetic-counter" class="kinetic-counter tabular-nums">01 — 04</span>
+            <div class="kinetic-controls">
+              <button type="button" id="kinetic-play-toggle" class="kinetic-ctrl-btn" aria-label="Pause auto-advance" aria-pressed="false">
+                <svg id="kinetic-ic-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg id="kinetic-ic-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button type="button" id="kinetic-prev-btn" class="kinetic-ctrl-btn" aria-label="Previous slide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" id="kinetic-next-btn" class="kinetic-ctrl-btn" aria-label="Next slide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="stage-deepdive-strip">
