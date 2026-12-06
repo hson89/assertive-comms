@@ -462,6 +462,14 @@ p {
   object-position: 74% 28%;
 }
 
+[data-persona="em-tech"] #s201-hero-backdrop-img {
+  object-position: 68% 26%;
+}
+
+[data-persona="hrbp-tech"] #s201-hero-backdrop-img {
+  object-position: 62% 28%;
+}
+
 /* Editorial hero: text anchored left on desktop, stacked below image on mobile so faces stay clear */
 .hero-stage--editorial .hero-backdrop::after {
   background:
@@ -490,11 +498,13 @@ p {
 .hero-stage--editorial .hero-content h1 {
   margin-inline: 0;
   font-size: clamp(2.5rem, 4.8vw, 4.75rem);
-  max-width: min(12ch, 54%);
+  max-width: min(14ch, 54%);
+  text-wrap: balance;
 }
 
 .hero-stage--editorial .hero-stage-meta,
 .hero-stage--editorial .hero-cta-wrap {
+  margin-inline: 0;
   max-width: min(36rem, 54%);
 }
 
@@ -2313,6 +2323,14 @@ mark.tone-blame {
 
   [data-persona="hrbp-tech"] .hero-stage--editorial .hero-backdrop--subject-center-right img {
     object-position: 66% 25%;
+  }
+
+  [data-persona="em-tech"] .hero-stage--editorial #s201-hero-backdrop-img {
+    object-position: 64% 24%;
+  }
+
+  [data-persona="hrbp-tech"] .hero-stage--editorial #s201-hero-backdrop-img {
+    object-position: 56% 26%;
   }
 
   .hero-stage--editorial .hero-content {

@@ -1,7 +1,7 @@
 export const EM_STAGE_201_HERO = {
   heading: 'Navigate cross-team friction with structured options',
   subtitle: 'Apply Tension Navigator, A.A.R., Tactical Labeling, Conditional Boundaries, and SBI-I across Weeks 3–5 to turn Product, Sales, and VP pressure into clear sprint trade-offs.',
-  heroImage: 'assets/stage201-negotiation.jpg',
+  heroImage: 'assets/stage201-hero-em.jpg',
   workbenchIntro: 'Select a cross-team EM escalation to classify the root tension and compare passive concession, a calm 201 move, and a rigid wall.',
   shiftsHeading: 'Eliminate authority leaks and defensive walls before high-stakes conversations',
   shiftsParagraph1: 'In Stage 1 you built baseline sprint boundaries. In Stage 2, the friction shifts from simple scope asks to competing stakeholder urgency: Product pushing Friday launch swaps, Sales demanding unvetted hotfixes, or peer leads breaking API contracts.',

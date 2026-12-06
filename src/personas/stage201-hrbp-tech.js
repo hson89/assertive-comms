@@ -1,7 +1,7 @@
 export const HRBP_STAGE_201_HERO = {
-  heading: 'Navigate executive urgency with structured trade-offs',
+  heading: 'Navigate executive urgency with structured trade\u2011offs',
   subtitle: 'Apply Tension Navigator, A.A.R., Tactical Labeling, Conditional Boundaries, and SBI-I across Weeks 3–5 to turn leader friction into clear joint decisions.',
-  heroImage: 'assets/stage201-negotiation.jpg',
+  heroImage: 'assets/stage201-hero-hrbp.jpg',
   workbenchIntro: 'Select a cross-team HRBP escalation to classify the root tension and compare passive concession, a calm 201 move, and a rigid wall.',
   shiftsHeading: 'Eliminate authority leaks and defensive walls before high-stakes conversations',
   shiftsParagraph1: 'In Stage 1 you built baseline boundaries. In Stage 2, the friction shifts from simple "yes/no" asks to multi-stakeholder urgency: a VP pushing an uncalibrated comp bump, a director blaming calibration criteria, or a manager stalling on performance accountability.',
