@@ -964,7 +964,6 @@ function init() {
   syncPersonaSwitchers = mountPersonaSwitchers(
     [
       document.getElementById('header-persona-switcher'),
-      document.getElementById('hero-persona-switcher'),
       document.getElementById('mobile-persona-switcher'),
     ],
     PERSONAS,

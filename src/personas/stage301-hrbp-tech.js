@@ -1,7 +1,7 @@
 export const HRBP_STAGE_301_HERO = {
-  heading: 'Shape executive trade-offs and durable people norms',
+  heading: 'Shape executive trade\u2011offs and durable people norms',
   subtitle: 'Apply Executive Trade-Off Framing, Multi-Party Mediation, and Rule-of-Three People SLAs across Weeks 6–8 to move from defending single exceptions to aligning leadership systems.',
-  heroImage: 'assets/alignment-architecture.jpg',
+  heroImage: 'assets/stage301-hero-hrbp.jpg',
   workbenchIntro: 'Select an executive-level HRBP alignment challenge to compare passive deferral, Stage 301 strategic framing, and defensive policy resistance.',
   shiftsHeading: 'Replace workload defense and positional standoffs with executive risk framing',
   shiftsParagraph1: 'In Stage 2 you held individual boundaries under pressure. In Stage 3, the room shifts to portfolio-level decisions: CFO burn-rate caps colliding with VP hiring mandates, divergent calibration curves across orgs, and Legal vs. Product deadlocks.',

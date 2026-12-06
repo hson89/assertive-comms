@@ -1,7 +1,7 @@
 export const EM_STAGE_301_HERO = {
-  heading: 'Shape executive trade-offs and durable engineering norms',
+  heading: 'Shape executive trade\u2011offs and durable engineering norms',
   subtitle: 'Apply Executive Trade-Off Framing, Multi-Party Mediation, and Rule-of-Three SLAs across Weeks 6–8 to move from defending single sprints to aligning leadership systems.',
-  heroImage: 'assets/alignment-architecture.jpg',
+  heroImage: 'assets/stage301-hero-em.jpg',
   workbenchIntro: 'Select an executive-level EM alignment challenge to compare passive deferral, Stage 301 strategic framing, and defensive rule walls.',
   shiftsHeading: 'Replace workload defense and positional standoffs with business risk framing',
   shiftsParagraph1: 'In Stage 2 you defended single sprints and release cutoffs. In Stage 3, the friction shifts upward and sideways: unplanned keynote demos threatening SOC-2 dates, competing VP P0 mandates, and Growth vs. SRE reliability deadlocks.',

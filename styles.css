@@ -470,6 +470,42 @@ p {
   object-position: 62% 28%;
 }
 
+[data-persona="em-tech"] #s301-hero-backdrop-img,
+[data-persona="hrbp-tech"] #s301-hero-backdrop-img {
+  object-position: center 35%;
+}
+
+.hero-stage--s301 .hero-backdrop {
+  inset: 0 0 auto 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 74%;
+}
+
+.hero-stage--editorial.hero-stage--s301 .hero-backdrop::after {
+  background:
+    linear-gradient(90deg, rgba(11, 31, 46, 0.88) 0%, rgba(11, 31, 46, 0.66) 42%, rgba(11, 31, 46, 0.14) 70%, rgba(11, 31, 46, 0.18) 100%),
+    linear-gradient(180deg, rgba(11, 31, 46, 0.25) 0%, rgba(11, 31, 46, 0) 40%, var(--surface-deep) 100%);
+}
+
+/* Stage 301 HRBP image has speaker on the left-center (37%), so anchor text on the right on desktop */
+@media (min-width: 769px) {
+  [data-persona="hrbp-tech"] .hero-stage--editorial.hero-stage--s301 .hero-backdrop::after {
+    background:
+      linear-gradient(270deg, rgba(11, 31, 46, 0.88) 0%, rgba(11, 31, 46, 0.66) 42%, rgba(11, 31, 46, 0.14) 70%, rgba(11, 31, 46, 0.18) 100%),
+      linear-gradient(180deg, rgba(11, 31, 46, 0.25) 0%, rgba(11, 31, 46, 0) 40%, var(--surface-deep) 100%);
+  }
+
+  [data-persona="hrbp-tech"] .hero-stage--s301 .persona-hero-bar,
+  [data-persona="hrbp-tech"] .hero-stage--s301 .hero-content h1,
+  [data-persona="hrbp-tech"] .hero-stage--s301 .hero-stage-meta,
+  [data-persona="hrbp-tech"] .hero-stage--s301 .hero-subtitle,
+  [data-persona="hrbp-tech"] .hero-stage--s301 .hero-cta-wrap {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
 /* Editorial hero: text anchored left on desktop, stacked below image on mobile so faces stay clear */
 .hero-stage--editorial .hero-backdrop::after {
   background:
@@ -2331,6 +2367,17 @@ mark.tone-blame {
 
   [data-persona="hrbp-tech"] .hero-stage--editorial #s201-hero-backdrop-img {
     object-position: 56% 26%;
+  }
+
+  .hero-stage--s301 .hero-backdrop {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  [data-persona="em-tech"] .hero-stage--editorial #s301-hero-backdrop-img,
+  [data-persona="hrbp-tech"] .hero-stage--editorial #s301-hero-backdrop-img {
+    object-position: center center;
   }
 
   .hero-stage--editorial .hero-content {
