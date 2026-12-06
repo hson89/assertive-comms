@@ -35,7 +35,7 @@ export const EM_TECH_PERSONA = {
   stage101Hero: {
     heading: 'Build calm boundaries without blame',
     subtitle: 'Establish the baseline EM habit of balancing self-respect with respect for stakeholders, avoiding both passive compliance (Yes-Manager) and rigid enforcement (Process Cop).',
-    heroImage: 'assets/stage101-equilibrium.jpg',
+    heroImage: 'assets/stage101-hero-em.png',
     reflexIntro: 'Select a high-friction EM trigger to compare Yes-Manager compliance, Process Cop pushback, and a Strategic Eng Partner response.',
     posturesHeading: 'Replace apology habits and process lectures with observable facts',
     posturesParagraph1: 'Most engineering management boundary failures swing between two extremes. When you absorb unvetted scope to keep Product or Sales happy (Yes-Manager), silent burnout and weekend regressions pile up until you snap back with rigid Jira rules and "you always" accusations (Process Cop).',
