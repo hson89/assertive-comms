@@ -438,6 +438,18 @@ p {
   opacity: 0.78;
 }
 
+.hero-backdrop--subject-right img {
+  object-position: 78% 28%;
+}
+
+[data-persona="em-tech"] .hero-backdrop--subject-right img {
+  object-position: 75% 26%;
+}
+
+[data-persona="hrbp-tech"] .hero-backdrop--subject-right img {
+  object-position: 79% 28%;
+}
+
 .hero-backdrop::after {
   content: "";
   position: absolute;
