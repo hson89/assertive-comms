@@ -14,7 +14,7 @@ export const EM_TECH_PERSONA = {
     subtitle: 'An eight-week assertive communication curriculum for Engineering Managers—moving from clear sprint boundaries to cross-team negotiation and executive alignment.',
     workbenchHeading: 'Calibrate your stance before responding',
     workbenchPrompt: 'Drag or use arrow keys across Self-Respect and Respect for Others to see how each EM posture handles an urgent Friday release scope ask.',
-    heroImage: 'assets/hero-poise.jpg?v=2',
+    heroImage: 'assets/index-hero-em.jpg',
   },
 
   stageIntros: {

@@ -14,7 +14,7 @@ export const HRBP_TECH_PERSONA = {
     subtitle: 'An eight-week assertive communication curriculum for Tech HRBPs—moving from daily policy boundaries to executive trade-offs and cross-functional alignment.',
     workbenchHeading: 'Calibrate your stance before responding',
     workbenchPrompt: 'Drag or use arrow keys across Self-Respect and Respect for Others to see how each HRBP posture handles a Friday off-cycle promotion demand.',
-    heroImage: 'assets/hero-hrbp.jpg?v=2',
+    heroImage: 'assets/index-hero-hrbp.jpg',
   },
 
   stageIntros: {

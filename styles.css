@@ -450,6 +450,59 @@ p {
   object-position: 79% 28%;
 }
 
+.hero-backdrop--subject-center-right img {
+  object-position: 72% 28%;
+}
+
+[data-persona="em-tech"] .hero-backdrop--subject-center-right img {
+  object-position: 70% 26%;
+}
+
+[data-persona="hrbp-tech"] .hero-backdrop--subject-center-right img {
+  object-position: 74% 28%;
+}
+
+/* Editorial hero: text anchored left on desktop, stacked below image on mobile so faces stay clear */
+.hero-stage--editorial .hero-backdrop::after {
+  background:
+    linear-gradient(90deg, rgba(11, 31, 46, 0.9) 0%, rgba(11, 31, 46, 0.72) 42%, rgba(11, 31, 46, 0.16) 70%, rgba(11, 31, 46, 0.18) 100%),
+    linear-gradient(180deg, rgba(11, 31, 46, 0.28) 0%, rgba(11, 31, 46, 0) 35%, rgba(11, 31, 46, 0.45) 100%);
+}
+
+.hero-stage--editorial .hero-content {
+  text-align: left;
+}
+
+.hero-stage--editorial .persona-hero-bar {
+  align-items: flex-start;
+  max-width: min(36rem, 54%);
+}
+
+.hero-stage--editorial .persona-switcher-track {
+  justify-content: flex-start;
+}
+
+.hero-stage--editorial .persona-context-line {
+  margin-inline: 0;
+  max-width: 52ch;
+}
+
+.hero-stage--editorial .hero-content h1 {
+  margin-inline: 0;
+  font-size: clamp(2.5rem, 4.8vw, 4.75rem);
+  max-width: min(12ch, 54%);
+}
+
+.hero-stage--editorial .hero-stage-meta,
+.hero-stage--editorial .hero-cta-wrap {
+  max-width: min(36rem, 54%);
+}
+
+.hero-stage--editorial .hero-subtitle {
+  margin-inline: 0;
+  max-width: min(46ch, 54%);
+}
+
 .hero-backdrop::after {
   content: "";
   position: absolute;
@@ -2232,6 +2285,61 @@ mark.tone-blame {
 
   .hero-backdrop {
     inset: 0 0 44% 0;
+  }
+
+  .hero-stage--editorial {
+    padding-top: 4.5rem;
+    background-image: linear-gradient(180deg, var(--surface-deep) 0%, var(--surface-deep) 70%, var(--bg) 70%, var(--bg) 100%);
+  }
+
+  .hero-stage--editorial .hero-backdrop {
+    position: relative;
+    inset: auto;
+    height: clamp(220px, 56vw, 320px);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-stage--editorial .hero-backdrop::after {
+    background: linear-gradient(180deg, rgba(11, 31, 46, 0.36) 0%, rgba(11, 31, 46, 0) 30%, rgba(11, 31, 46, 0.68) 100%);
+  }
+
+  .hero-stage--editorial .hero-backdrop--subject-center-right img {
+    object-position: 64% 25%;
+  }
+
+  [data-persona="em-tech"] .hero-stage--editorial .hero-backdrop--subject-center-right img {
+    object-position: 62% 24%;
+  }
+
+  [data-persona="hrbp-tech"] .hero-stage--editorial .hero-backdrop--subject-center-right img {
+    object-position: 66% 25%;
+  }
+
+  .hero-stage--editorial .hero-content {
+    text-align: center;
+  }
+
+  .hero-stage--editorial .persona-hero-bar {
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .hero-stage--editorial .persona-switcher-track {
+    justify-content: center;
+  }
+
+  .hero-stage--editorial .hero-content h1 {
+    font-size: clamp(2.4rem, 9vw, 3.25rem);
+    max-width: 14ch;
+    margin-inline: auto;
+  }
+
+  .hero-stage--editorial .persona-context-line,
+  .hero-stage--editorial .hero-stage-meta,
+  .hero-stage--editorial .hero-subtitle,
+  .hero-stage--editorial .hero-cta-wrap {
+    max-width: 100%;
+    margin-inline: auto;
   }
 
   .segmented-control {
