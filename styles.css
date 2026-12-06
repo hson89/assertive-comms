@@ -439,15 +439,36 @@ p {
 }
 
 .hero-backdrop--subject-right img {
-  object-position: 78% 28%;
+  object-position: 78% bottom;
 }
 
 [data-persona="em-tech"] .hero-backdrop--subject-right img {
-  object-position: 75% 26%;
+  object-position: 75% bottom;
 }
 
 [data-persona="hrbp-tech"] .hero-backdrop--subject-right img {
-  object-position: 79% 28%;
+  object-position: 79% bottom;
+}
+
+.hero-stage--s101 {
+  padding-top: 0;
+}
+
+.hero-stage--s101 .hero-top {
+  position: relative;
+  padding-top: clamp(5rem, 9vh, 7rem);
+}
+
+.hero-stage--s101 .hero-backdrop {
+  inset: 4.5rem 0 0 0;
+  width: 100%;
+  height: auto;
+}
+
+.hero-stage--editorial.hero-stage--s101 .hero-backdrop::after {
+  background:
+    linear-gradient(90deg, rgba(11, 31, 46, 0.9) 0%, rgba(11, 31, 46, 0.72) 42%, rgba(11, 31, 46, 0.14) 70%, rgba(11, 31, 46, 0.16) 100%),
+    linear-gradient(180deg, var(--surface-deep) 0%, rgba(11, 31, 46, 0) 14%, rgba(11, 31, 46, 0) 80%, rgba(11, 31, 46, 0.48) 100%);
 }
 
 .hero-backdrop--subject-center-right img {
@@ -2373,6 +2394,19 @@ mark.tone-blame {
     height: auto;
     max-height: none;
     aspect-ratio: 16 / 9;
+  }
+
+  .hero-stage--s101 {
+    padding-top: 0;
+  }
+
+  .hero-stage--s101 .hero-top {
+    padding-top: 4.5rem;
+  }
+
+  .hero-stage--s101 .hero-backdrop {
+    inset: auto;
+    height: clamp(240px, 54vw, 340px);
   }
 
   [data-persona="em-tech"] .hero-stage--editorial #s301-hero-backdrop-img,
