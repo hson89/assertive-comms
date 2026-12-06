@@ -15,6 +15,7 @@ import {
   setupHeaderAndNav,
   setupTabKeyboardNav,
   mountPersonaSwitchers,
+  renderSiteFooter,
   syncPersonaLinks,
 } from './src/ui-helpers.js';
 
@@ -1107,6 +1108,11 @@ function switchPersona(nextId) {
 
 function init() {
   setupHeaderAndNav();
+  renderSiteFooter({
+    currentStage: '301',
+    metaId: 's301-footer-meta',
+    defaultMeta: 'Stage 3: 301 Mastery (Weeks 6-8) · Connected to full eight-week curriculum',
+  });
   bindShiftTableOnce();
   bindPracticeStudioOnce();
   bindReadinessExportOnce();

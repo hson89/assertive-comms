@@ -21,6 +21,7 @@ import {
   setupTabKeyboardNav,
   setSelectedTab,
   mountPersonaSwitchers,
+  renderSiteFooter,
   syncPersonaLinks,
 } from './src/ui-helpers.js';
 
@@ -1172,6 +1173,7 @@ function switchPersona(nextId) {
 
 function init() {
   setupHeaderAndNav();
+  renderSiteFooter();
   bindBalanceScaleOnce();
   bindStage101StaticOnce();
   bindStage201StaticOnce();

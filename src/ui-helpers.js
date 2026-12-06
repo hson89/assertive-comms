@@ -166,6 +166,55 @@ export function mountPersonaSwitchers(containers, personas, activeId, onSelect) 
   return syncActivePersonaUI;
 }
 
+const STAGE_NAV_LINKS = [
+  { id: '101', href: 'stage-101.html', label: 'Stage 1: 101 Foundations' },
+  { id: '201', href: 'stage-201.html', label: 'Stage 2: 201 Applied' },
+  { id: '301', href: 'stage-301.html', label: 'Stage 3: 301 Mastery' },
+];
+
+export function renderSiteFooter({
+  root = document.getElementById('site-footer'),
+  currentStage = null,
+  metaId = 'footer-meta',
+  defaultMeta = 'Assertive Communication Curriculum: 101 Foundations, 201 Applied, 301 Mastery',
+} = {}) {
+  if (!root) return;
+
+  const inner = el('div', 'container footer-inner');
+
+  if (currentStage) {
+    const cluster = el('div', 'brand-cluster');
+    const brandLink = el('a', 'footer-brand', 'Stance');
+    brandLink.href = 'index.html';
+    brandLink.setAttribute('data-persona-link', '');
+    cluster.appendChild(brandLink);
+
+    STAGE_NAV_LINKS.filter((stage) => stage.id !== currentStage).forEach((stage) => {
+      const link = el('a', 'roadmap-deep-link', stage.label);
+      link.href = stage.href;
+      link.setAttribute('data-persona-link', '');
+      cluster.appendChild(link);
+    });
+
+    inner.appendChild(cluster);
+  } else {
+    inner.appendChild(el('span', 'footer-brand', 'Stance'));
+  }
+
+  const metaGroup = el('div', 'footer-meta-group');
+  const meta = el('span', 'footer-meta', defaultMeta);
+  meta.id = metaId;
+  metaGroup.appendChild(meta);
+  const trademarkLink = el('a', 'footer-trademark', 'By Son Vu');
+  trademarkLink.href = 'https://www.linkedin.com/in/son-vu-hai-32226169/';
+  trademarkLink.target = '_blank';
+  trademarkLink.rel = 'noopener noreferrer';
+  metaGroup.appendChild(trademarkLink);
+  inner.appendChild(metaGroup);
+
+  root.replaceChildren(inner);
+}
+
 export function syncPersonaLinks(personaId) {
   document.querySelectorAll('a[data-persona-link]').forEach((link) => {
     const rawHref = link.getAttribute('href');

@@ -15,6 +15,7 @@ import {
   setupHeaderAndNav,
   setupTabKeyboardNav,
   mountPersonaSwitchers,
+  renderSiteFooter,
   syncPersonaLinks,
 } from './src/ui-helpers.js';
 
@@ -957,6 +958,11 @@ function switchPersona(nextId) {
 
 function init() {
   setupHeaderAndNav();
+  renderSiteFooter({
+    currentStage: '201',
+    metaId: 's201-footer-meta',
+    defaultMeta: 'Stage 2: 201 Applied (Weeks 3-5) · Connected to full eight-week curriculum',
+  });
   bindShiftTableOnce();
   bindPracticeStudioOnce();
   bindReadinessExportOnce();
