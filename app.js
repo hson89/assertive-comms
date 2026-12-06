@@ -27,6 +27,7 @@ import {
 
 let activePersona = getPersonaById(resolveInitialPersonaId());
 let syncPersonaSwitchers = () => {};
+let activeRoadmapStageIdx = 0;
 
 // Shared interactive state preserved or cleanly reset across persona switches
 let posX = 80;
@@ -606,42 +607,140 @@ function bindExportAndResetOnce() {
 }
 
 /* Dynamic Persona Rendering */
-function renderRoadmap(persona) {
-  const tbody = document.getElementById('roadmap-table-body');
-  tbody.innerHTML = '';
+const ROADMAP_MEDALLION_CENTERS = [160, 480, 800];
+const ROADMAP_STAGE_META = [
+  { href: 'stage-101.html', sectionLabel: 'Jump to Stage 1 section', deepLabel: 'Open full Stage 1 curriculum', ringStroke: '#0D7A5F', stageClass: '' },
+  { href: 'stage-201.html', sectionLabel: 'Jump to Stage 2 section', deepLabel: 'Open full Stage 2 curriculum', ringStroke: '#0E6BA8', stageClass: 'is-stage-2' },
+  { href: 'stage-301.html', sectionLabel: 'Jump to Stage 3 section', deepLabel: 'Open full Stage 3 curriculum', ringStroke: '#B45309', stageClass: 'is-stage-3' },
+];
 
-  persona.roadmap.forEach((row) => {
-    const tr = document.createElement('tr');
+function prepSvgPath(pathEl) {
+  if (!pathEl || typeof pathEl.getTotalLength !== 'function') return 0;
+  const len = pathEl.getTotalLength();
+  pathEl.style.strokeDasharray = `${len} ${len}`;
+  return len;
+}
 
-    const tdStage = document.createElement('td');
-    const link = el('a', 'roadmap-stage-link', row.stage);
-    link.href = `#${row.id}`;
-    const time = el('span', 'roadmap-timeline tabular-nums', row.timeline);
-    tdStage.append(link, time);
-    if (row.id === 'stage-101') {
-      const deepLink = el('a', 'roadmap-deep-link', 'Open full Stage 1 curriculum');
-      deepLink.href = 'stage-101.html';
-      deepLink.setAttribute('data-persona-link', '');
-      tdStage.appendChild(deepLink);
-    } else if (row.id === 'stage-201') {
-      const deepLink = el('a', 'roadmap-deep-link', 'Open full Stage 2 curriculum');
-      deepLink.href = 'stage-201.html';
-      deepLink.setAttribute('data-persona-link', '');
-      tdStage.appendChild(deepLink);
-    } else if (row.id === 'stage-301') {
-      const deepLink = el('a', 'roadmap-deep-link', 'Open full Stage 3 curriculum');
-      deepLink.href = 'stage-301.html';
-      deepLink.setAttribute('data-persona-link', '');
-      tdStage.appendChild(deepLink);
+function setSvgPathDrawn(id, drawn) {
+  const pathEl = document.getElementById(id);
+  if (!pathEl) return;
+  const len = prepSvgPath(pathEl);
+  pathEl.getBoundingClientRect();
+  pathEl.style.strokeDashoffset = drawn ? '0' : `${len}`;
+  pathEl.style.opacity = drawn ? '1' : '0.12';
+}
+
+function selectRoadmapStage(idx, animateFilaments = true) {
+  const safeIdx = Math.max(0, Math.min(2, idx));
+  activeRoadmapStageIdx = safeIdx;
+
+  const cx = ROADMAP_MEDALLION_CENTERS[safeIdx];
+  const filLeft = document.getElementById('roadmap-fil-left');
+  const filMid = document.getElementById('roadmap-fil-mid');
+  const filRight = document.getElementById('roadmap-fil-right');
+
+  if (filLeft && filMid && filRight) {
+    filLeft.setAttribute('d', `M ${cx} 225 C ${cx} 265, ${cx - 68} 268, ${cx - 68} 308`);
+    filMid.setAttribute('d', `M ${cx} 225 L ${cx} 308`);
+    filRight.setAttribute('d', `M ${cx} 225 C ${cx} 265, ${cx + 68} 268, ${cx + 68} 308`);
+
+    [filLeft, filMid, filRight].forEach((p, k) => {
+      const len = prepSvgPath(p);
+      if (animateFilaments) {
+        p.style.transition = 'none';
+        p.style.strokeDashoffset = `${len}`;
+        p.getBoundingClientRect();
+        p.style.transition = `stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${k * 90}ms`;
+      }
+      p.style.strokeDashoffset = '0';
+    });
+  }
+
+  setSvgPathDrawn('roadmap-bridge-1', safeIdx >= 1);
+  setSvgPathDrawn('roadmap-bridge-2', safeIdx >= 2);
+
+  [0, 1, 2].forEach((i) => {
+    const med = document.getElementById(`roadmap-med-${i}`);
+    const ring = document.getElementById(`roadmap-ring-${i}`);
+    const isActive = i === safeIdx;
+    if (med) {
+      med.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     }
-
-    const tdFocus = el('td', '', row.focus);
-    const tdFrameworks = el('td', '', row.frameworks);
-    const tdShift = el('td', '', row.shift);
-
-    tr.append(tdStage, tdFocus, tdFrameworks, tdShift);
-    tbody.appendChild(tr);
+    if (ring) {
+      ring.setAttribute('stroke', isActive ? ROADMAP_STAGE_META[i].ringStroke : '#CBD5E1');
+      ring.setAttribute('stroke-width', isActive ? '3' : '2');
+    }
   });
+
+  renderRoadmapDetails(activePersona, safeIdx);
+}
+
+function renderRoadmapDetails(persona, idx) {
+  const row = persona.roadmap[idx];
+  const meta = ROADMAP_STAGE_META[idx];
+  if (!row || !meta) return;
+
+  const badge = document.getElementById('roadmap-detail-badge');
+  const personaEl = document.getElementById('roadmap-detail-persona');
+  const titleEl = document.getElementById('roadmap-detail-title');
+  const shiftEl = document.getElementById('roadmap-detail-shift');
+  const sectionLink = document.getElementById('roadmap-section-link');
+  const deepLink = document.getElementById('roadmap-deep-link');
+  const fwHeading = document.querySelector('.roadmap-frameworks-heading');
+  const fwList = document.getElementById('roadmap-framework-list');
+
+  if (badge) {
+    badge.textContent = `${row.stage} (${row.timeline})`;
+    badge.className = `roadmap-drawer-badge ${meta.stageClass}`.trim();
+  }
+  if (personaEl) personaEl.textContent = persona.name;
+  if (titleEl) titleEl.textContent = row.focus;
+  if (shiftEl) shiftEl.textContent = row.shift;
+  if (sectionLink) {
+    sectionLink.href = `#${row.id}`;
+    sectionLink.textContent = meta.sectionLabel;
+  }
+  if (deepLink) {
+    deepLink.href = meta.href;
+    deepLink.textContent = meta.deepLabel;
+    deepLink.setAttribute('data-persona-link', '');
+  }
+  if (fwHeading) {
+    fwHeading.className = `roadmap-frameworks-heading ${meta.stageClass}`.trim();
+  }
+  if (fwList) {
+    fwList.innerHTML = '';
+    row.frameworks.split(',').map((s) => s.trim()).filter(Boolean).forEach((fwName) => {
+      const item = el('div', 'roadmap-framework-item');
+      const dot = el('span', `roadmap-framework-dot ${meta.stageClass}`.trim());
+      dot.setAttribute('aria-hidden', 'true');
+      const label = el('span', '', fwName);
+      item.append(dot, label);
+      fwList.appendChild(item);
+    });
+  }
+
+  syncPersonaLinks(persona.id);
+}
+
+function bindRoadmapBlueprintOnce() {
+  [0, 1, 2].forEach((idx) => {
+    const med = document.getElementById(`roadmap-med-${idx}`);
+    if (!med) return;
+    med.addEventListener('click', () => selectRoadmapStage(idx, true));
+    med.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectRoadmapStage(idx, true);
+      }
+    });
+  });
+}
+
+function renderRoadmap(persona) {
+  const blueprint = document.querySelector('.roadmap-blueprint');
+  if (!blueprint) return;
+  selectRoadmapStage(activeRoadmapStageIdx, false);
 }
 
 function renderStage101(persona) {
@@ -1175,6 +1274,7 @@ function init() {
   setupHeaderAndNav();
   renderSiteFooter();
   bindBalanceScaleOnce();
+  bindRoadmapBlueprintOnce();
   bindStage101StaticOnce();
   bindStage201StaticOnce();
   bindStage301StaticOnce();
